@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ProjectCraft | Crafting Projects with Perfection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <img src="logo.png" class="logo">
+    <span class="brand">Project<span>Craft</span></span>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#order">Order</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <img src="logo.png" class="hero-logo">
+  <h1>Project<span>Craft</span></h1>
+  <p>Crafting Projects with Perfection</p>
+  <button onclick="goOrder()">Order Now</button>
+</section>
+
+<section id="services" class="section dark">
+  <h2>Our Services</h2>
+  <div class="cards">
+    <div class="card">Custom Page Design</div>
+    <div class="card">Computerised & Handwritten</div>
+    <div class="card">Premium Paper Quality</div>
+    <div class="card">Home Delivery</div>
+  </div>
+</section>
+
+<section id="order" class="section">
+  <h2>Place Your Order</h2>
+
+  <form id="orderForm">
+
+    <input type="text" id="studentName" placeholder="Student Full Name" required>
+    <input type="text" id="classSection" placeholder="Class & Section (e.g. XI-A)" required>
+
+    <select id="subject" required>
+      <option value="">Select Subject</option>
+      <option value="100">Business Studies</option>
+      <option value="120">Economics</option>
+      <option value="150">Science</option>
+      <option value="130">History</option>
+    </select>
+
+    <select id="theme" required>
+      <option value="">Select Project Theme</option>
+      <option value="Minimal">Minimal</option>
+      <option value="Creative">Creative</option>
+      <option value="Eco-Friendly">Eco-Friendly</option>
+      <option value="Premium">Premium</option>
+    </select>
+
+    <input type="text" id="projectTitle" placeholder="Project Title / Topic" required>
+
+    <input type="number" id="pages" min="1" placeholder="Number of Pages" required>
+
+    <!-- UPDATED PROJECT FORMAT -->
+    <select id="format" required>
+      <option value="0">Select Project Format</option>
+      <option value="40">Computerised Page Design (No Text)</option>
+      <option value="80">Computerised Page Design (With Text)</option>
+      <option value="120">Page Design with Handwritten Text</option>
+    </select>
+
+    <!-- PAPER TYPES -->
+    <select id="paper" required>
+      <option value="0">Select Paper Type</option>
+      <option value="20">Plain A4 – Soft (70 GSM)</option>
+      <option value="30">Plain A4 – Hard (90 GSM)</option>
+      <option value="40">Ivory Sheet – Soft (100 GSM)</option>
+      <option value="60">Ivory Sheet – Hard (170 GSM)</option>
+      <option value="50">Cartesian / Graph Paper (90 GSM)</option>
+    </select>
+
+    <select id="deliveryType">
+      <option value="Normal">Normal Delivery</option>
+      <option value="Fast">Fast Delivery (+₹100)</option>
+    </select>
+
+    <div class="price-box">
+      Total Price: ₹<span id="price">0</span>
+    </div>
+
+    <button type="submit">Preview Order</button>
+  </form>
+</section>
+
+<!-- PREVIEW -->
+<div class="modal" id="previewModal">
+  <div class="modal-box">
+    <h2>Order Preview</h2>
+    <p id="previewText"></p>
+    <button onclick="goPayment()">Proceed to Payment</button>
+    <button class="secondary" onclick="closeModal()">Edit</button>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div class="modal" id="paymentModal">
+  <div class="modal-box">
+    <h2>Payment</h2>
+    <p>Amount to Pay: ₹<span id="finalPrice"></span></p>
+    <p class="note">Demo Payment (UPI / Card)</p>
+    <button onclick="confirmPayment()">Pay Now</button>
+  </div>
+</div>
+
+<!-- DELIVERY DETAILS -->
+<div class="modal" id="deliveryModal">
+  <div class="modal-box">
+    <h2>Delivery Details</h2>
+    <input type="text" id="address" placeholder="House No, Street, Area" required>
+    <input type="text" id="city" placeholder="City" required>
+    <input type="text" id="state" placeholder="State" required>
+    <input type="text" id="pincode" placeholder="Pincode" required>
+    <input type="text" id="mobile" placeholder="Mobile Number" required>
+    <button onclick="saveDelivery()">Confirm Delivery</button>
+  </div>
+</div>
+
+<!-- INVOICE -->
+<div class="modal" id="invoiceModal">
+  <div class="modal-box">
+    <h2>🧾 ProjectCraft Invoice</h2>
+    <p><b>Name:</b> <span id="invName"></span></p>
+    <p><b>Class:</b> <span id="invClass"></span></p>
+    <p><b>Subject:</b> <span id="invSubject"></span></p>
+    <p><b>Theme:</b> <span id="invTheme"></span></p>
+    <p><b>Title:</b> <span id="invTitle"></span></p>
+    <p><b>Pages:</b> <span id="invPages"></span></p>
+    <p><b>Format:</b> <span id="invFormat"></span></p>
+    <p><b>Paper:</b> <span id="invPaper"></span></p>
+    <p><b>Delivery Address:</b></p>
+    <p id="invAddress"></p>
+    <p><b>Contact:</b> <span id="invMobile"></span></p>
+    <hr>
+    <h3>Total: ₹<span id="invTotal"></span></h3>
+    <button onclick="window.print()">Print / Save PDF</button>
+    <button class="secondary" onclick="closeAll()">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
